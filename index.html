@@ -450,7 +450,7 @@ animation: gridDrift 18s linear infinite;
       top: 8%;
       left: 50%;
       transform: translateX(-50%) translateY(var(--scroll-shift, 0px));
-      transition: transform .14s ease-out;
+      transition: transform .18s cubic-bezier(.2,.7,.2,1); will-change: transform;
       width: max-content;
       max-width: 92%;
       color: #fff2ef;
@@ -464,7 +464,7 @@ animation: gridDrift 18s linear infinite;
                    0 0 28px rgba(255, 92, 76, .95),
                    0 0 58px rgba(255, 65, 48, .62);
       white-space: nowrap;
-      animation: worldTitlePulse 3.8s ease-in-out infinite;
+      animation: worldTitlePulse 3.8s ease-in-out infinite, worldTitleDrift 5.6s ease-in-out infinite;
     }
 
     .hero-world-title::before {
@@ -514,6 +514,10 @@ animation: gridDrift 18s linear infinite;
       to { opacity: 1; transform: scale(1.08); }
     }
 
+    @keyframes worldTitleDrift {
+      0%, 100% { translate: 0 0; letter-spacing: .20em; }
+      50% { translate: 0 -9px; letter-spacing: .235em; }
+    }
     @keyframes worldTitlePulse {
       0%, 100% { opacity: .78; text-shadow: 0 0 8px rgba(255,92,76,.75), 0 0 22px rgba(255,65,48,.45); }
       50% { opacity: 1; text-shadow: 0 0 12px rgba(255,120,104,1), 0 0 32px rgba(255,65,48,.85), 0 0 54px rgba(255,65,48,.42); }
@@ -1352,6 +1356,31 @@ animation: gridDrift 18s linear infinite;
     .product-art:before,.product-art:after{content:"";position:absolute;width:230px;height:230px;border:1px solid rgba(255,112,96,.19);border-radius:50%;pointer-events:none;animation:productOrbit 17s linear infinite}
     .product-art:after{width:300px;height:300px;border-color:rgba(255,255,255,.075);animation-direction:reverse;animation-duration:25s}
     @keyframes productOrbit{to{transform:rotate(360deg) scaleX(.78)}}
+    /* Bespoke holographic product artwork */
+    .product-art--companion,.product-art--study{min-height:315px;isolation:isolate;background:radial-gradient(ellipse at 50% 52%,rgba(255,66,51,.24),transparent 36%),radial-gradient(ellipse at 50% 100%,rgba(255,77,61,.12),transparent 55%),linear-gradient(145deg,#151113,#08090b 75%)}
+    .product-art--companion:before,.product-art--companion:after,.product-art--study:before,.product-art--study:after{display:none}
+    .art-grid-floor{position:absolute;inset:42% -20% -35%;opacity:.35;transform:perspective(220px) rotateX(62deg);transform-origin:top;background-image:linear-gradient(rgba(255,95,79,.2) 1px,transparent 1px),linear-gradient(90deg,rgba(255,95,79,.2) 1px,transparent 1px);background-size:28px 28px;mask-image:linear-gradient(to bottom,black,transparent)}
+    .holo-orbit{position:absolute;left:50%;top:49%;width:235px;height:235px;border:1px solid rgba(255,111,96,.38);border-radius:50%;transform:translate(-50%,-50%) rotateX(68deg);animation:holoSpin 13s linear infinite}.holo-orbit--two{width:285px;height:285px;border-color:rgba(255,255,255,.14);animation-duration:19s;animation-direction:reverse}
+    @keyframes holoSpin{to{rotate:360deg}}
+    .holo-core{position:absolute;left:50%;top:47%;display:flex;flex-direction:column;align-items:center;justify-content:center;width:124px;height:124px;border:1px solid rgba(255,126,110,.68);border-radius:50%;background:radial-gradient(circle,rgba(255,86,69,.26),rgba(13,12,15,.9) 67%);box-shadow:0 0 22px rgba(255,77,61,.35),inset 0 0 25px rgba(255,77,61,.15);transform:translate(-50%,-50%);animation:coreBreathe 4.2s ease-in-out infinite}
+    @keyframes coreBreathe{50%{box-shadow:0 0 42px rgba(255,77,61,.5),inset 0 0 35px rgba(255,77,61,.24);scale:1.055}}
+    .holo-core-ring{position:absolute;inset:8px;border:1px dashed rgba(255,164,151,.55);border-radius:50%;animation:holoSpin 22s linear infinite}.holo-core-mark{font:800 3rem/.9 "Space Grotesk",sans-serif;color:#fff;text-shadow:0 0 18px #ff6255}.holo-core-mark span{color:#ff594b}.holo-core-caption{margin-top:9px;color:#ff9a8e;font:600 .43rem "JetBrains Mono",monospace;letter-spacing:.12em}
+    .holo-panel{position:absolute;z-index:2;display:flex;flex-direction:column;gap:5px;padding:11px 13px;border:1px solid rgba(255,119,103,.34);border-radius:10px;background:linear-gradient(135deg,rgba(33,22,24,.94),rgba(9,12,15,.88));box-shadow:0 10px 28px rgba(0,0,0,.38),0 0 20px rgba(255,77,61,.09);backdrop-filter:blur(12px);animation:panelHover 5s ease-in-out infinite}
+    @keyframes panelHover{50%{translate:0 -7px}}.holo-panel--profile{left:5%;top:16%;width:165px}.holo-panel--chat{right:4%;bottom:18%;width:174px;animation-delay:-2.5s}
+    .holo-panel-kicker,.holo-panel small{color:#9a9da4;font:500 .49rem "JetBrains Mono",monospace;letter-spacing:.08em}.holo-panel strong{color:#fff;font:700 .68rem "Space Grotesk",sans-serif}.holo-panel p{margin:3px 0;color:#e6dfe0;font:500 .57rem/1.5 "Inter",sans-serif}.holo-meter{height:3px;margin-top:4px;border-radius:3px;background:#393034}.holo-meter i{display:block;width:78%;height:100%;background:#ff6556;box-shadow:0 0 8px #ff6556}
+    .holo-live{color:#ff9285;font:600 .47rem "JetBrains Mono",monospace}.holo-live i{display:inline-block;width:5px;height:5px;margin-right:4px;border-radius:50%;background:#ff6455;box-shadow:0 0 8px #ff6455}.holo-node{position:absolute;z-index:3;display:grid;place-items:center;width:27px;height:27px;border:1px solid rgba(255,151,138,.65);border-radius:50%;background:#1a1013;color:#ffc0b8;font:700 .55rem "JetBrains Mono",monospace;animation:nodeGlow 3s ease-in-out infinite}
+    @keyframes nodeGlow{50%{box-shadow:0 0 26px rgba(255,77,61,.65);scale:1.12}}.holo-node--a{top:22%;right:27%}.holo-node--b{bottom:22%;left:23%;animation-delay:-1s}.holo-node--c{top:53%;right:11%;animation-delay:-2s}
+    .art-bottom-label{position:absolute;right:19px;bottom:13px;left:19px;display:flex;justify-content:space-between;color:rgba(255,190,181,.68);font:600 .47rem "JetBrains Mono",monospace;letter-spacing:.09em}
+    .study-constellation{position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,143,130,.65) 1px,transparent 1.8px);background-size:38px 38px;opacity:.17;mask-image:radial-gradient(ellipse,black,transparent 72%);animation:constellationDrift 18s linear infinite}
+    @keyframes constellationDrift{to{background-position:38px 38px}}.study-ring{position:absolute;left:50%;top:47%;border:1px solid rgba(255,108,93,.32);border-radius:50%;transform:translate(-50%,-50%) rotate(-24deg);animation:studyOrbit 20s linear infinite}.study-ring--outer{width:270px;height:190px}.study-ring--inner{width:210px;height:145px;border-style:dashed;border-color:rgba(255,255,255,.2);animation-direction:reverse;animation-duration:26s}
+    @keyframes studyOrbit{to{rotate:360deg}}.study-core{position:absolute;left:50%;top:47%;display:flex;flex-direction:column;align-items:center;justify-content:center;width:116px;height:116px;border:1px solid rgba(255,132,117,.6);border-radius:50%;background:radial-gradient(circle,rgba(255,77,61,.3),#100d11 72%);box-shadow:0 0 36px rgba(255,77,61,.24),inset 0 0 22px rgba(255,77,61,.15);transform:translate(-50%,-50%);animation:coreBreathe 4.8s ease-in-out infinite}
+    .study-core-icon{color:#ff8c7e;font:700 2.4rem "Space Grotesk",sans-serif;text-shadow:0 0 16px rgba(255,77,61,.8)}.study-core strong{color:#fff;font:700 .67rem "Space Grotesk",sans-serif;letter-spacing:.2em}.study-core small{margin-top:5px;color:#b99a9b;font:500 .37rem "JetBrains Mono",monospace}
+    .study-module{position:absolute;z-index:2;display:flex;flex-direction:column;gap:4px;min-width:125px;padding:10px 12px;border:1px solid rgba(255,129,114,.3);border-radius:9px;background:rgba(12,13,17,.88);box-shadow:0 9px 24px rgba(0,0,0,.35);backdrop-filter:blur(10px);animation:panelHover 6s ease-in-out infinite}.study-module span{color:#ff9285;font:600 .44rem "JetBrains Mono",monospace}.study-module strong{color:#f6eeee;font:700 .67rem "Space Grotesk",sans-serif}.study-module small{color:#96969e;font:500 .49rem "Inter",sans-serif}
+    .study-module--one{top:13%;left:5%}.study-module--two{top:15%;right:5%;animation-delay:-1.5s}.study-module--three{bottom:18%;left:5%;animation-delay:-3s}.study-module--four{right:5%;bottom:17%;animation-delay:-4.5s}
+    .product-tech-stack{display:grid;gap:8px;width:100%;margin:0 0 20px;padding-top:15px;border-top:1px solid rgba(255,255,255,.08)}.product-tech-label{color:#92939b;font:700 .58rem "JetBrains Mono",monospace;letter-spacing:.13em;text-transform:uppercase}.product-tech-list{display:flex;flex-wrap:wrap;gap:7px}.product-tech-list span{padding:6px 9px;border:1px solid rgba(255,77,61,.22);border-radius:6px;background:rgba(255,77,61,.055);color:#e7c7c3;font:600 .65rem "Inter",sans-serif}
+    @media(max-width:520px){.product-art--companion,.product-art--study{min-height:285px}.holo-panel--profile{left:3%;width:143px}.holo-panel--chat{right:3%;width:150px}.study-module{min-width:108px;padding:8px}.study-module--one,.study-module--three{left:2%}.study-module--two,.study-module--four{right:2%}.study-core{width:94px;height:94px}}
+    @media(prefers-reduced-motion:reduce){.holo-orbit,.holo-core,.holo-panel,.holo-node,.study-constellation,.study-ring,.study-core,.study-module{animation:none!important}}
+
     .product-art-window{position:relative;z-index:1;width:min(100%,370px);overflow:hidden;border:1px solid rgba(255,255,255,.17);border-radius:13px;background:rgba(10,12,14,.96);box-shadow:0 18px 38px rgba(0,0,0,.5),0 0 28px rgba(255,77,61,.12);transform:perspective(850px) rotateX(3deg) rotateY(-3deg);transition:transform .45s}
     .product-lab-card:hover .product-art-window{transform:perspective(850px) rotateX(0) rotateY(0) translateY(-3px)}
     .art-topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.08);color:#e9e9e9;font:700 .62rem "Space Grotesk",sans-serif;letter-spacing:.09em}
@@ -2873,9 +2902,14 @@ animation: gridDrift 18s linear infinite;
         </div>
         <div class="product-lab-grid">
           <article class="product-lab-card reveal">
-            <div class="product-art" role="img" aria-label="Custom illustrated preview of the personal portfolio AI assistant">
-              <div class="product-art-window">
-                <div class="art-topbar"><span class="art-lights"><i></i><i></i><i></i></span><span>FAZIL <span class="art-accent">AI</span> / PROFILE</span><span class="art-accent">● ONLINE</span></div>
+            <div class="product-art product-art--companion" role="img" aria-label="Original animated holographic artwork representing the Fazil AI portfolio companion">
+              <div class="art-grid-floor"></div><div class="holo-orbit holo-orbit--one"></div><div class="holo-orbit holo-orbit--two"></div>
+              <div class="holo-core"><span class="holo-core-ring"></span><span class="holo-core-mark">F<span>.</span></span><span class="holo-core-caption">FAZIL INTELLIGENCE</span></div>
+              <div class="holo-panel holo-panel--profile"><span class="holo-panel-kicker">IDENTITY / 001</span><strong>MOHAMED FAZIL</strong><small>Developer profile loaded</small><div class="holo-meter"><i></i></div></div>
+              <div class="holo-panel holo-panel--chat"><span class="holo-live"><i></i> LIVE CONVERSATION</span><p>“Explore the work behind the ideas.”</p><small>Gemini-powered assistant</small></div>
+              <div class="holo-node holo-node--a">AI</div><div class="holo-node holo-node--b">DEV</div><div class="holo-node holo-node--c">01</div>
+              <div class="art-bottom-label"><span>PERSONAL AI / PORTFOLIO COMPANION</span><span>01 — 02</span></div>
+            </div>
                 <div class="chat-art-body">
                   <span class="chat-art-label">YOUR DEVELOPER PROFILE, IN A CONVERSATION</span>
                   <div class="chat-bubble ai">Welcome. I can walk you through projects, technical skills, and the ideas behind each build.</div>
@@ -2889,14 +2923,21 @@ animation: gridDrift 18s linear infinite;
               <span class="product-index">01 / PERSONAL AI</span><span class="product-kicker">A portfolio that can talk</span>
               <h3>Fazil AI — Portfolio Companion</h3>
               <p>An AI-powered guide that gives visitors a conversational way to discover the developer profile, explore featured projects, and get quick answers about skills and experience.</p>
-              <div class="product-tags"><span>Gemini</span><span>JavaScript</span><span>Conversational UI</span><span>Vercel</span></div>
+              <div class="product-tags"><span>Conversational AI</span><span>Portfolio Intelligence</span><span>Live Q&A</span></div>
+              <div class="product-tech-stack"><span class="product-tech-label">Built with / Technology stack</span><div class="product-tech-list"><span>JavaScript</span><span>Node.js 20+</span><span>Express 5</span><span>Google Gemini API</span><span>Vercel</span></div></div>
               <a class="product-cta" href="https://fazil-ai-portfolio-chatbot.vercel.app/" target="_blank" rel="noopener noreferrer">Meet the Portfolio Companion <span aria-hidden="true">↗</span></a>
             </div>
           </article>
           <article class="product-lab-card reveal">
-            <div class="product-art" role="img" aria-label="Custom illustrated preview of the Smart Exam Preparation Hub learning interface">
-              <div class="product-art-window">
-                <div class="art-topbar"><span class="art-lights"><i></i><i></i><i></i></span><span>SMART <span class="art-accent">EXAM</span> / HUB</span><span>STUDY MODE</span></div>
+            <div class="product-art product-art--study" role="img" aria-label="Original animated visual of an intelligent learning system with connected study modules">
+              <div class="study-constellation"></div><div class="study-ring study-ring--outer"></div><div class="study-ring study-ring--inner"></div>
+              <div class="study-core"><span class="study-core-icon">∑</span><strong>LEARN</strong><small>ADAPT / PRACTISE / MASTER</small></div>
+              <div class="study-module study-module--one"><span>01 / CONCEPT</span><strong>Understand</strong><small>Clear explanations</small></div>
+              <div class="study-module study-module--two"><span>02 / PRACTICE</span><strong>Apply</strong><small>Questions & code</small></div>
+              <div class="study-module study-module--three"><span>03 / VISUALISE</span><strong>Connect</strong><small>Diagrams & charts</small></div>
+              <div class="study-module study-module--four"><span>04 / REVISE</span><strong>Remember</strong><small>Exam-ready notes</small></div>
+              <div class="art-bottom-label"><span>SMART EXAM / LEARNING SYSTEM</span><span>02 — 02</span></div>
+            </div>
                 <div class="exam-art-body">
                   <div class="exam-art-head"><span>Focused practice</span><span class="art-accent">READY TO LEARN</span></div><div class="exam-progress"><span></span></div>
                   <div class="exam-question">Q. Which data structure follows the LIFO principle?</div><div class="exam-choice">A · Queue</div><div class="exam-choice selected">B · Stack ✓</div><div class="exam-choice">C · Graph</div>
@@ -2908,7 +2949,8 @@ animation: gridDrift 18s linear infinite;
               <span class="product-index">02 / LEARNING AI</span><span class="product-kicker">A smarter study companion</span>
               <h3>Smart Exam Preparation Hub</h3>
               <p>An AI-assisted study space designed for exam preparation, structured answers, practice, revision, and visual explanations that make difficult concepts easier to explore.</p>
-              <div class="product-tags"><span>AI Learning</span><span>Exam Practice</span><span>Revision</span><span>Visual Learning</span></div>
+              <div class="product-tags"><span>AI-assisted learning</span><span>Exam practice</span><span>Visual explanations</span></div>
+              <div class="product-tech-stack"><span class="product-tech-label">Built with / Technology stack</span><div class="product-tech-list"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Ollama · Llama 3.1 8B</span><span>WebLLM / WebGPU</span><span>Cloudflare Workers AI</span><span>FLUX.1 schnell</span></div></div>
               <a class="product-cta" href="https://1mmfazilprofessional-tech.github.io/smart-exam-preparation-hub/" target="_blank" rel="noopener noreferrer">Enter the Study Hub <span aria-hidden="true">↗</span></a>
             </div>
           </article>
@@ -3111,26 +3153,23 @@ animation: gridDrift 18s linear infinite;
 
     const header = document.getElementById("header");
     const heroWord = document.querySelector(".hero-world-title");
+    let previousScrollY = window.scrollY;
 
-    // Preserve the existing pulsing/orbiting word animation while adding
-    // a smooth, reversible vertical response to page scrolling.
+    // Infinite pulse and drift stay active. Scrolling adds a smooth,
+    // reversible response in both directions without a clamped dead zone.
     window.addEventListener("scroll", () => {
+      const currentScrollY = window.scrollY;
+      const scrollDelta = currentScrollY - previousScrollY;
+      previousScrollY = currentScrollY;
       if (heroWord) {
-        const shift = Math.max(-42, Math.min(42, window.scrollY * 0.075));
-        heroWord.style.setProperty("--scroll-shift", `${-shift}px`);
+        const wave = Math.sin(currentScrollY * 0.009) * 13;
+        const directionTilt = Math.max(-2.5, Math.min(2.5, scrollDelta * 0.12));
+        heroWord.style.setProperty("--scroll-shift", `${wave}px`);
+        heroWord.style.setProperty("--scroll-tilt", `${directionTilt}deg`);
       }
-
-      if (window.scrollY > 30) {
-
-        header.classList.add("scrolled");
-
-      } else {
-
-        header.classList.remove("scrolled");
-
-      }
-
-    });
+      if (currentScrollY > 30) header.classList.add("scrolled");
+      else header.classList.remove("scrolled");
+    }, { passive: true });
 
 
     /* =======================================================
