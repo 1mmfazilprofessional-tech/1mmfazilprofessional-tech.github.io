@@ -1436,6 +1436,54 @@ animation: gridDrift 18s linear infinite;
     @media(max-width:760px){.product-lab-grid{grid-template-columns:1fr;max-width:560px}.product-lab-card{min-height:0}.product-art{min-height:220px}.product-lab-copy{padding:23px}.product-lab-card.active{animation-duration:9s}}
     @media(prefers-reduced-motion:reduce){.product-lab:before,.product-art:before,.product-art:after,.product-lab-card.active{animation:none!important}.product-lab-card,.product-art-window,.product-cta{transition:none!important}}
     /* =========================================================
+       AI WORKFLOW — PARTICLE-FORMED BRAND MARKS
+    ========================================================= */
+    .ai-workflow{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,rgba(255,77,61,.075),transparent 55%),linear-gradient(180deg,#0b0b0d,#101010 52%,#090909)}
+    .ai-workflow:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.2;background-image:radial-gradient(circle,rgba(255,255,255,.3) .7px,transparent 1px);background-size:34px 34px;mask-image:radial-gradient(ellipse at center,black,transparent 78%)}
+    .ai-workflow-intro{display:flex;align-items:center;gap:18px;max-width:850px;margin:0 auto 34px;padding:20px 24px;border:1px solid rgba(255,255,255,.1);border-radius:16px;background:linear-gradient(110deg,rgba(255,77,61,.09),rgba(255,255,255,.025));box-shadow:0 16px 45px rgba(0,0,0,.22)}
+    .ai-intro-mark{display:grid;place-items:center;flex:0 0 48px;width:48px;height:48px;border:1px solid rgba(255,117,99,.42);border-radius:14px;color:#ff806f;font-size:1.8rem;text-shadow:0 0 20px rgba(255,77,61,.8);animation:aiIntroSpin 12s linear infinite}
+    @keyframes aiIntroSpin{to{rotate:360deg}}
+    .ai-workflow-intro strong{color:#f5eeee;font:700 1rem "Space Grotesk",sans-serif}
+    .ai-workflow-intro p{margin-top:5px;color:#a9a4a5;font-size:.84rem;line-height:1.65}
+    .ai-tool-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px;align-items:stretch}
+    .ai-tool-card{min-width:0;overflow:hidden;border:1px solid rgba(255,255,255,.1);border-radius:19px;background:linear-gradient(155deg,rgba(255,255,255,.055),rgba(255,255,255,.018)),#101012;box-shadow:0 18px 42px rgba(0,0,0,.26);transition:transform .35s,border-color .35s,box-shadow .35s}
+    .ai-tool-card:hover{transform:translateY(-7px);border-color:rgba(var(--tool-rgb),.55);box-shadow:0 25px 55px rgba(0,0,0,.4),0 0 32px rgba(var(--tool-rgb),.1)}
+    .ai-tool-stage{position:relative;display:grid;place-items:center;min-height:205px;overflow:hidden;border-bottom:1px solid rgba(255,255,255,.075);background:radial-gradient(ellipse at 50% 52%,rgba(var(--tool-rgb),.16),transparent 52%),linear-gradient(145deg,#171719,#09090b)}
+    .ai-tool-stage:before,.ai-tool-stage:after{content:"";position:absolute;width:150px;height:150px;border:1px solid rgba(var(--tool-rgb),.24);border-radius:50%;transform:rotateX(65deg);animation:aiStageOrbit 18s linear infinite}
+    .ai-tool-stage:after{width:190px;height:190px;border-color:rgba(255,255,255,.1);animation-direction:reverse;animation-duration:25s}
+    @keyframes aiStageOrbit{to{rotate:360deg}}
+    .ai-brand-mark{position:relative;z-index:2;width:78px;height:78px;color:var(--tool-color);filter:drop-shadow(0 0 14px rgba(var(--tool-rgb),.42));opacity:0;transform:scale(.72);transition:opacity .65s,transform .65s}
+    .ai-tool-stage.formed .ai-brand-mark{opacity:1;transform:scale(1)}
+    .ai-mark-chatgpt{width:84px;height:84px}
+    .ai-mark-claude{width:82px;height:82px}
+    .ai-mark-gemini{width:86px;height:86px}
+    .ai-mark-ollama{width:86px;height:86px}
+    .ai-particle-canvas{position:absolute;z-index:3;inset:0;width:100%;height:100%;pointer-events:none;opacity:1;transition:opacity .8s ease}
+    .ai-tool-stage.formed .ai-particle-canvas{opacity:.14}
+    .ai-stage-caption{position:absolute;z-index:4;bottom:13px;left:12px;right:12px;text-align:center;color:rgba(var(--tool-rgb),.78);font:600 .51rem "JetBrains Mono",monospace;letter-spacing:.13em}
+    .ai-tool-copy{padding:19px 18px 21px}
+    .ai-tool-index{color:rgba(var(--tool-rgb),.9);font:700 .58rem "JetBrains Mono",monospace;letter-spacing:.1em}
+    .ai-tool-copy h3{margin:9px 0 10px;color:#f6f1f1;font:700 1.18rem/1.15 "Space Grotesk",sans-serif}
+    .ai-tool-copy p{min-height:126px;margin-bottom:15px;color:#aaa5a6;font-size:.79rem;line-height:1.7}
+    .ai-capability-list{display:flex;flex-wrap:wrap;gap:6px}
+    .ai-capability-list span,.ai-engineering-tags span{padding:5px 7px;border:1px solid rgba(var(--tool-rgb),.22);border-radius:6px;background:rgba(var(--tool-rgb),.055);color:#d4c9c8;font-size:.61rem}
+    .ai-engineering-note{max-width:1000px;margin:28px auto 0;padding:22px 24px;border:1px solid rgba(255,255,255,.1);border-radius:15px;background:rgba(255,255,255,.025)}
+    .ai-note-heading{display:flex;align-items:center;gap:9px;color:#f0d8d4;font:700 .67rem "JetBrains Mono",monospace;letter-spacing:.12em}
+    .ai-note-pulse{width:7px;height:7px;border-radius:50%;background:#78d69a;box-shadow:0 0 12px rgba(120,214,154,.65);animation:aiPulse 2s ease-in-out infinite}
+    @keyframes aiPulse{50%{opacity:.45;scale:.75}}
+    .ai-engineering-note p{margin:11px 0 14px;color:#aaa5a6;font-size:.83rem;line-height:1.7}
+    .ai-engineering-tags{display:flex;flex-wrap:wrap;gap:7px}
+    .ai-engineering-tags span{border-color:rgba(255,255,255,.12);background:rgba(255,255,255,.035)}
+    @media(max-width:1050px){.ai-tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ai-tool-copy p{min-height:100px}}
+    @media(max-width:600px){.ai-tool-grid{grid-template-columns:1fr}.ai-tool-copy p{min-height:0}.ai-tool-stage{min-height:190px}.ai-workflow-intro{align-items:flex-start;padding:17px}.ai-engineering-note{padding:19px}}
+    @media(prefers-reduced-motion:reduce){.ai-intro-mark,.ai-tool-stage:before,.ai-tool-stage:after,.ai-note-pulse{animation:none!important}.ai-tool-card{transition:none!important}}
+
+    /* Keep the original entrance, then gently animate the highlighted hero words continuously. */
+    .hero h1 span{animation:heroTextRise .9s cubic-bezier(.2,.75,.25,1) both,heroWordFloat 6.8s ease-in-out 1.2s infinite}
+    @keyframes heroWordFloat{0%,100%{translate:0 0;filter:drop-shadow(0 0 0 rgba(255,77,61,0))}50%{translate:0 -5px;filter:drop-shadow(0 5px 12px rgba(255,77,61,.24))}}
+    @media(prefers-reduced-motion:reduce){.hero h1 span{animation:none!important}}
+
+    /* =========================================================
        CONTACT
     ========================================================= */
 
@@ -2267,6 +2315,7 @@ animation: gridDrift 18s linear infinite;
         <li><a href="#skills">Skills</a></li>
         <li><a href="#projects">Work</a></li>
         <li><a href="#journey">Journey</a></li>
+        <li><a href="#ai-workflow">AI Workflow</a></li>
         <li><a href="#education">Education</a></li>
         <li><a href="#products">Products</a></li>
         <li><a href="#contact">Contact</a></li>
@@ -2892,6 +2941,117 @@ animation: gridDrift 18s linear infinite;
 
         </div>
 
+      </div>
+    </section>
+
+
+    <!-- =====================================================
+         AI DEVELOPMENT WORKFLOW
+    ====================================================== -->
+
+    <section class="section ai-workflow" id="ai-workflow">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">AI-Assisted Engineering</span>
+          <h2>Human direction. AI-powered iteration.</h2>
+          <p>
+            I work with a focused set of AI tools to explore ideas, accelerate implementation,
+            investigate errors, review approaches, and refine software. I direct the work,
+            examine the results, and take responsibility for hands-on testing and delivery.
+          </p>
+        </div>
+
+        <div class="ai-workflow-intro reveal">
+          <span class="ai-intro-mark" aria-hidden="true">✳</span>
+          <div>
+            <strong>One workflow. Different specialist strengths.</strong>
+            <p>Each tool supports a different part of the development process — from reasoning and coding to experimentation and local model-assisted problem solving.</p>
+          </div>
+        </div>
+
+        <div class="ai-tool-grid">
+          <article class="ai-tool-card reveal" style="--tool-color:#74AA9C;--tool-rgb:116,170,156">
+            <div class="ai-tool-stage" data-ai-particle-stage>
+              <canvas class="ai-particle-canvas" aria-hidden="true"></canvas>
+              <svg class="ai-brand-mark ai-mark-chatgpt" viewBox="0 0 100 100" role="img" aria-label="Abstract ChatGPT-inspired mark">
+                <g fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round">
+                  <path d="M50 15 C63 8 77 18 75 32 C88 39 87 57 75 64 C77 79 63 89 50 82 C37 90 22 80 25 66 C12 59 13 41 25 34 C23 19 37 9 50 15Z"/>
+                  <path d="M50 15 C43 26 43 37 50 50 C57 63 57 74 50 82"/>
+                  <path d="M25 34 C39 34 48 40 50 50 C52 60 61 66 75 64"/>
+                  <path d="M75 32 C62 39 55 43 50 50 C45 57 38 62 25 66"/>
+                </g>
+              </svg>
+              <span class="ai-stage-caption">REASONING · PLANNING · ITERATION</span>
+            </div>
+            <div class="ai-tool-copy">
+              <span class="ai-tool-index">01 / CONVERSATIONAL AI</span>
+              <h3>ChatGPT</h3>
+              <p>Used as a collaborative problem-solving partner for planning features, understanding technical issues, refining implementation approaches, and working through project decisions.</p>
+              <div class="ai-capability-list"><span>Technical reasoning</span><span>Debugging support</span><span>Architecture discussion</span></div>
+            </div>
+          </article>
+
+          <article class="ai-tool-card reveal" style="--tool-color:#D97757;--tool-rgb:217,119,87">
+            <div class="ai-tool-stage" data-ai-particle-stage>
+              <canvas class="ai-particle-canvas" aria-hidden="true"></canvas>
+              <svg class="ai-brand-mark ai-mark-claude" viewBox="0 0 100 100" role="img" aria-label="Claude starburst mark">
+                <g fill="currentColor">
+                  <path d="M50 4 L56 37 L78 13 L64 43 L96 36 L68 53 L96 69 L64 63 L78 92 L56 67 L50 98 L44 67 L22 92 L36 63 L4 69 L32 53 L4 36 L36 43 L22 13 L44 37Z"/>
+                </g>
+              </svg>
+              <span class="ai-stage-caption">REPOSITORY WORK · CODE REVIEW</span>
+            </div>
+            <div class="ai-tool-copy">
+              <span class="ai-tool-index">02 / CODING AGENT</span>
+              <h3>Claude Code</h3>
+              <p>Used for repository-level development work, navigating project files, implementing changes, tracing bugs across modules, and reviewing code within the wider application context.</p>
+              <div class="ai-capability-list"><span>Codebase analysis</span><span>Implementation</span><span>Bug investigation</span></div>
+            </div>
+          </article>
+
+          <article class="ai-tool-card reveal" style="--tool-color:#8E75FF;--tool-rgb:142,117,255">
+            <div class="ai-tool-stage" data-ai-particle-stage>
+              <canvas class="ai-particle-canvas" aria-hidden="true"></canvas>
+              <svg class="ai-brand-mark ai-mark-gemini" viewBox="0 0 100 100" role="img" aria-label="Gemini sparkle mark">
+                <defs><linearGradient id="geminiMarkGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4285F4"/><stop offset=".52" stop-color="#9B72CB"/><stop offset="1" stop-color="#D96570"/></linearGradient></defs>
+                <path fill="url(#geminiMarkGradient)" d="M50 3 C56 29 71 44 97 50 C71 56 56 71 50 97 C44 71 29 56 3 50 C29 44 44 29 50 3Z"/>
+              </svg>
+              <span class="ai-stage-caption">PROTOTYPING · AI INTEGRATION</span>
+            </div>
+            <div class="ai-tool-copy">
+              <span class="ai-tool-index">03 / AI BUILD ENVIRONMENT</span>
+              <h3>Gemini &amp; Google AI Studio</h3>
+              <p>Used to experiment with AI-powered product ideas, work with Gemini models and APIs, prototype application experiences, and support project-building workflows.</p>
+              <div class="ai-capability-list"><span>Gemini API</span><span>Rapid prototyping</span><span>AI features</span></div>
+            </div>
+          </article>
+
+          <article class="ai-tool-card reveal" style="--tool-color:#F08A54;--tool-rgb:240,138,84">
+            <div class="ai-tool-stage" data-ai-particle-stage>
+              <canvas class="ai-particle-canvas" aria-hidden="true"></canvas>
+              <svg class="ai-brand-mark ai-mark-ollama" viewBox="0 0 100 100" role="img" aria-label="Abstract local AI llama mark">
+                <g fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M24 39 C19 27 21 13 31 8 C39 4 45 15 48 26 C52 14 61 5 70 10 C82 17 78 32 74 41 C83 49 83 67 74 77 C66 87 35 87 26 77 C17 68 17 49 24 39Z"/>
+                  <path d="M34 48 L34 50 M66 48 L66 50 M39 66 Q50 75 61 66"/>
+                  <path d="M24 39 L12 25 M74 41 L88 25"/>
+                </g>
+              </svg>
+              <span class="ai-stage-caption">LOCAL INFERENCE · CODING MODELS</span>
+            </div>
+            <div class="ai-tool-copy">
+              <span class="ai-tool-index">04 / LOCAL AI RUNTIME</span>
+              <h3>Ollama · Local Models</h3>
+              <p>Used to run and experiment with coding models locally, including Qwen 2.5 Coder 7B and Llama 3.1 8B, for private, local model-assisted development workflows.</p>
+              <div class="ai-capability-list"><span>Qwen 2.5 Coder 7B</span><span>Llama 3.1 8B</span><span>Local inference</span></div>
+            </div>
+          </article>
+        </div>
+
+        <div class="ai-engineering-note reveal">
+          <div class="ai-note-heading"><span class="ai-note-pulse"></span> ENGINEERING &amp; DELIVERY</div>
+          <p>AI assistance is one part of the workflow — not a substitute for engineering verification. Project testing, runtime checks, issue reproduction, integration decisions, and deployment are carried through with hands-on review and tools such as Python, pytest, GitHub, and GitHub Actions.</p>
+          <div class="ai-engineering-tags"><span>Hands-on testing</span><span>pytest</span><span>GitHub Actions</span><span>Runtime verification</span><span>Deployment checks</span></div>
+        </div>
       </div>
     </section>
 
@@ -4290,6 +4450,141 @@ ctx.rotate(orbitAngle);
   resize();
 
   requestAnimationFrame(animate);
+})();
+</script>
+<script>
+/* Particle-built AI identity marks: each mark assembles when its section enters view. */
+(() => {
+  const stages = [...document.querySelectorAll("[data-ai-particle-stage]")];
+  if (!stages.length) return;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function setup(stage) {
+    const canvas = stage.querySelector(".ai-particle-canvas");
+    const svg = stage.querySelector(".ai-brand-mark");
+    const ctx = canvas && canvas.getContext("2d");
+    if (!canvas || !svg || !ctx) return;
+
+    let width = 0, height = 0, particles = [], frame = 0, raf = 0, started = false;
+    const color = getComputedStyle(stage.closest(".ai-tool-card")).getPropertyValue("--tool-color").trim() || "#ff806f";
+
+    function resize() {
+      const rect = stage.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      width = Math.max(1, rect.width);
+      height = Math.max(1, rect.height);
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function collectTargets() {
+      const vb = svg.viewBox.baseVal;
+      const shapes = [...svg.querySelectorAll("path")];
+      const samples = [];
+      shapes.forEach(shape => {
+        if (typeof shape.getTotalLength !== "function") return;
+        const length = shape.getTotalLength();
+        const count = Math.max(14, Math.round(length * 0.9));
+        for (let i = 0; i < count; i++) {
+          const point = shape.getPointAtLength((i / count) * length);
+          const scale = Math.min(0.92 * Math.min(width, height) / Math.max(vb.width, vb.height), 1.35);
+          samples.push({
+            x: width / 2 + (point.x - vb.x - vb.width / 2) * scale,
+            y: height / 2 + (point.y - vb.y - vb.height / 2) * scale
+          });
+        }
+      });
+      return samples;
+    }
+
+    function launch() {
+      if (started) return;
+      started = true;
+      resize();
+      const targets = collectTargets();
+      if (!targets.length) { stage.classList.add("formed"); return; }
+      const count = Math.min(260, Math.max(110, Math.floor(targets.length * .55)));
+      particles = Array.from({length:count}, (_,i) => {
+        const target = targets[Math.floor(i * targets.length / count)];
+        const angle = Math.random() * Math.PI * 2;
+        const radius = Math.max(width,height) * (.35 + Math.random() * .5);
+        return {
+          x: width/2 + Math.cos(angle)*radius,
+          y: height/2 + Math.sin(angle)*radius,
+          sx: width/2 + Math.cos(angle)*radius,
+          sy: height/2 + Math.sin(angle)*radius,
+          tx: target.x, ty: target.y,
+          size: .8 + Math.random()*1.35,
+          delay: Math.random()*.42,
+          phase: Math.random()*Math.PI*2
+        };
+      });
+
+      if (reduceMotion) {
+        stage.classList.add("formed");
+        return;
+      }
+
+      const start = performance.now();
+      function draw(now) {
+        if (document.hidden) { raf = requestAnimationFrame(draw); return; }
+        const elapsed = (now-start)/1000;
+        const duration = 2.5;
+        ctx.clearRect(0,0,width,height);
+        particles.forEach(p => {
+          const t = Math.max(0,Math.min(1,(elapsed-p.delay)/duration));
+          const eased = 1-Math.pow(1-t,3);
+          const shimmer = t >= 1 ? Math.sin(now*.0015+p.phase)*1.1 : 0;
+          const x = p.sx + (p.tx-p.sx)*eased + shimmer;
+          const y = p.sy + (p.ty-p.sy)*eased + Math.cos(now*.0013+p.phase)*Math.max(0,t)*.8;
+          ctx.globalAlpha = .3 + .7*eased;
+          ctx.shadowBlur = t > .82 ? 10 : 5;
+          ctx.shadowColor = color;
+          ctx.fillStyle = color;
+          ctx.beginPath();
+          ctx.arc(x,y,p.size,0,Math.PI*2);
+          ctx.fill();
+        });
+        ctx.globalAlpha = 1;
+        ctx.shadowBlur = 0;
+        frame++;
+        if (elapsed < duration + .6) {
+          raf = requestAnimationFrame(draw);
+        } else {
+          stage.classList.add("formed");
+          let fade = 1;
+          function settle() {
+            ctx.clearRect(0,0,width,height);
+            particles.forEach(p => {
+              ctx.globalAlpha = .12 + .12*(.5+.5*Math.sin(performance.now()*.001+p.phase));
+              ctx.fillStyle = color;
+              ctx.beginPath();
+              ctx.arc(p.tx+Math.sin(performance.now()*.0008+p.phase)*.8,p.ty,p.size*.75,0,Math.PI*2);
+              ctx.fill();
+            });
+            ctx.globalAlpha = 1;
+            if (!document.hidden) raf = requestAnimationFrame(settle);
+          }
+          settle();
+        }
+      }
+      raf = requestAnimationFrame(draw);
+    }
+
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(entries => {
+        if (entries.some(entry => entry.isIntersecting)) {
+          launch();
+          observer.disconnect();
+        }
+      }, {threshold:.22});
+      observer.observe(stage);
+    } else {
+      launch();
+    }
+  }
+  stages.forEach(setup);
 })();
 </script>
 </body>
