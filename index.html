@@ -2218,6 +2218,14 @@ animation: gridDrift 18s linear infinite;
       }
     }
 
+      /* Project showcase: one complete project per vertical presentation panel. */
+    .product-lab-grid{grid-template-columns:minmax(0,1fr)!important;gap:30px!important;max-width:900px!important;margin:0 auto!important}
+    .product-lab-card,.product-lab-card--zero{grid-column:auto!important;min-height:0!important}
+    .product-art--companion,.product-art--study,.product-art--zero{min-height:300px!important}
+    .product-lab-copy,.product-lab-card--zero .product-lab-copy{padding:clamp(22px,3vw,34px)!important}
+    .product-lab-card--zero .product-lab-copy p{font-size:inherit;line-height:inherit}
+    @media(max-width:760px){.product-lab-grid{grid-template-columns:minmax(0,1fr)!important;max-width:560px!important;gap:22px!important}.product-art--companion,.product-art--study,.product-art--zero{min-height:270px!important}}
+
   </style>
   <script type="importmap">
   {
