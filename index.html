@@ -449,7 +449,7 @@ animation: gridDrift 18s linear infinite;
       z-index: 3;
       top: 8%;
       left: 50%;
-      transform: translateX(-50%);
+      transform: translateX(-50%) translateY(var(--scroll-shift, 0px));
       width: max-content;
       max-width: 92%;
       color: #fff2ef;
@@ -1332,6 +1332,188 @@ animation: gridDrift 18s linear infinite;
   font-size: 0.78rem;
 }
 
+
+    /* =========================================================
+       BEYOND THE CODE — FEATURED DIGITAL PRODUCTS
+    ========================================================= */
+
+    .product-lab {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 12% 24%, rgba(255, 77, 61, 0.075), transparent 30%),
+        radial-gradient(circle at 88% 78%, rgba(255, 77, 61, 0.045), transparent 28%),
+        #090909;
+    }
+
+    .product-lab-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: stretch;
+      gap: 22px;
+    }
+
+    .product-lab-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      min-height: 540px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 20px;
+      background: linear-gradient(155deg, rgba(255,255,255,.065), rgba(255,255,255,.018) 58%), #101010;
+      box-shadow: 0 18px 48px rgba(0,0,0,.22);
+      transition: transform .38s ease, border-color .38s ease, box-shadow .38s ease;
+      isolation: isolate;
+    }
+
+    .product-lab-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(circle at 50% 0%, rgba(255,77,61,.15), transparent 58%);
+      transition: opacity .4s ease;
+    }
+
+    .product-lab-card:hover {
+      transform: translateY(-9px);
+      border-color: rgba(255,77,61,.48);
+      box-shadow: 0 25px 58px rgba(0,0,0,.42), 0 0 34px rgba(255,77,61,.10);
+    }
+
+    .product-lab-card:hover::after { opacity: 1; }
+
+    .product-art {
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-height: 218px;
+      padding: 20px;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      background:
+        radial-gradient(circle at 50% 48%, rgba(255,77,61,.17), transparent 58%),
+        linear-gradient(145deg, #171313, #090909 72%);
+    }
+
+    .product-art::before,
+    .product-art::after {
+      content: "";
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      border: 1px solid rgba(255,112,96,.16);
+      border-radius: 50%;
+      pointer-events: none;
+      animation: productOrbit 16s linear infinite;
+    }
+
+    .product-art::after {
+      width: 285px;
+      height: 285px;
+      border-color: rgba(255,255,255,.07);
+      animation-direction: reverse;
+      animation-duration: 22s;
+    }
+
+    @keyframes productOrbit {
+      from { transform: rotate(0deg) scaleX(.78); }
+      to { transform: rotate(360deg) scaleX(.78); }
+    }
+
+    .product-art-window {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 330px);
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 12px;
+      background: rgba(10,12,14,.94);
+      box-shadow: 0 18px 38px rgba(0,0,0,.48), 0 0 24px rgba(255,77,61,.09);
+      transform: perspective(700px) rotateX(3deg) rotateY(-4deg);
+      transition: transform .4s ease;
+    }
+
+    .product-lab-card:hover .product-art-window {
+      transform: perspective(700px) rotateX(0) rotateY(0) translateY(-3px);
+    }
+
+    .art-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 11px;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      color: #e9e9e9;
+      font: 700 .57rem "Space Grotesk", sans-serif;
+      letter-spacing: .09em;
+    }
+
+    .art-lights { display: flex; gap: 4px; }
+    .art-lights i { width: 6px; height: 6px; border-radius: 50%; background: #ff6255; }
+    .art-lights i:nth-child(2) { background: #e6b45d; }
+    .art-lights i:nth-child(3) { background: #72c98a; }
+    .art-accent { color: #ff8274; }
+
+    .chat-art-body { padding: 13px; display: grid; gap: 9px; }
+    .chat-art-label { color: #899197; font: 600 .48rem "Inter",sans-serif; letter-spacing: .13em; }
+    .chat-bubble { max-width: 88%; padding: 8px 10px; border-radius: 9px; color: #dfe3e5; font: .55rem/1.5 "Inter",sans-serif; }
+    .chat-bubble.ai { border: 1px solid rgba(255,77,61,.25); background: rgba(255,77,61,.09); }
+    .chat-bubble.user { justify-self: end; background: #24292d; }
+    .chat-input { padding: 8px 10px; border: 1px solid rgba(255,255,255,.11); border-radius: 7px; color: #737d83; font: .5rem "Inter",sans-serif; }
+
+    .exam-art-body { padding: 12px; display: grid; gap: 9px; }
+    .exam-art-head { display: flex; justify-content: space-between; color: #e8e8e8; font: 700 .56rem "Inter",sans-serif; }
+    .exam-progress { height: 5px; overflow: hidden; border-radius: 5px; background: #28282b; }
+    .exam-progress span { display: block; width: 72%; height: 100%; border-radius: inherit; background: linear-gradient(90deg,#d93629,#ff7869); }
+    .exam-question { padding: 10px; border: 1px solid rgba(255,255,255,.09); border-radius: 8px; color: #d9dfe2; font: .55rem/1.5 "Inter",sans-serif; }
+    .exam-choice { padding: 6px 8px; border: 1px solid rgba(255,255,255,.08); border-radius: 6px; color: #9ca5aa; font: .5rem "Inter",sans-serif; }
+    .exam-choice.selected { border-color: rgba(255,77,61,.5); background: rgba(255,77,61,.10); color: #ff9b8f; }
+    .exam-footer { display: flex; justify-content: space-between; color: #879197; font: 600 .48rem "Inter",sans-serif; }
+
+    .trace-art-body { display: grid; grid-template-columns: 62px 1fr; min-height: 133px; }
+    .trace-sidebar { padding: 11px 7px; border-right: 1px solid rgba(255,255,255,.08); color: #879197; font: .45rem/2 "JetBrains Mono",monospace; }
+    .trace-console { padding: 11px 9px; color: #aeb8b7; font: .48rem/1.9 "JetBrains Mono",monospace; }
+    .trace-console .ok { color: #8ed5a0; }
+    .trace-console .warn { color: #f0c77a; }
+    .trace-console .hot { color: #ff8274; }
+    .trace-status { display: inline-block; margin-top: 5px; padding: 3px 6px; border: 1px solid rgba(255,77,61,.3); border-radius: 4px; color: #ff9386; font: 600 .43rem "Inter",sans-serif; letter-spacing: .08em; }
+
+    .product-lab-copy { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: 25px; }
+    .product-index { margin-bottom: 13px; color: rgba(255,77,61,.65); font: 700 .67rem "JetBrains Mono",monospace; letter-spacing: .14em; }
+    .product-kicker { color: var(--accent); font-size: .66rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    .product-lab-copy h3 { margin: 10px 0 12px; font: 700 clamp(1.35rem,2vw,1.8rem)/1.12 "Space Grotesk",sans-serif; letter-spacing: -.035em; }
+    .product-lab-copy p { margin-bottom: 18px; color: var(--muted); font-size: .86rem; line-height: 1.75; }
+    .product-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; margin-bottom: 20px; }
+    .product-tags span { padding: 5px 8px; border: 1px solid rgba(255,255,255,.10); border-radius: 6px; color: #b9b9b9; font-size: .66rem; }
+    .product-cta { display: inline-flex; align-items: center; gap: 8px; padding: 10px 13px; border: 1px solid rgba(255,77,61,.38); border-radius: 9px; background: rgba(255,77,61,.09); color: #fff; font-size: .78rem; font-weight: 700; transition: background .25s ease, transform .25s ease, box-shadow .25s ease; }
+    .product-cta:hover { transform: translateY(-2px); background: rgba(255,77,61,.18); box-shadow: 0 8px 22px rgba(255,77,61,.12); }
+    .product-access-note { margin-top: 11px; color: #858585; font-size: .69rem; line-height: 1.5; }
+
+    @media (max-width: 1000px) {
+      .product-lab-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 700px) {
+      .product-lab-grid { grid-template-columns: 1fr; }
+      .product-lab-card { min-height: 0; }
+      .product-art { min-height: 205px; }
+      .product-lab-copy { padding: 23px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .product-art::before,
+      .product-art::after { animation: none !important; }
+      .product-lab-card,
+      .product-art-window,
+      .product-cta { transition: none !important; }
+    }
+
     /* =========================================================
        CONTACT
     ========================================================= */
@@ -2157,6 +2339,7 @@ animation: gridDrift 18s linear infinite;
         <li><a href="#projects">Work</a></li>
         <li><a href="#journey">Journey</a></li>
         <li><a href="#education">Education</a></li>
+        <li><a href="#products">Products</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
       </nav>
@@ -2827,6 +3010,125 @@ animation: gridDrift 18s linear infinite;
     </section>
 
 
+
+    <!-- =====================================================
+         BEYOND THE CODE — DIGITAL PRODUCTS
+    ====================================================== -->
+
+    <section class="section product-lab" id="products">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">Beyond the Code</span>
+          <h2>Ideas turned into digital experiences.</h2>
+          <p>
+            Three different builds. One mindset: design useful experiences,
+            solve real problems, and keep improving through hands-on development.
+          </p>
+        </div>
+
+        <div class="product-lab-grid">
+          <article class="product-lab-card reveal">
+            <div class="product-art" role="img" aria-label="Illustrated preview of the personal AI chatbot interface">
+              <div class="product-art-window">
+                <div class="art-topbar">
+                  <span class="art-lights"><i></i><i></i><i></i></span>
+                  <span>FAZIL <span class="art-accent">AI</span> ASSISTANT</span>
+                  <span class="art-accent">● LIVE</span>
+                </div>
+                <div class="chat-art-body">
+                  <span class="chat-art-label">PERSONAL DEVELOPER ASSISTANT</span>
+                  <div class="chat-bubble ai">Hello! I'm your AI assistant. Ask me about projects, skills, or development.</div>
+                  <div class="chat-bubble user">Show me the latest projects.</div>
+                  <div class="chat-bubble ai">Here are the featured builds, with a quick overview of each.</div>
+                  <div class="chat-input">Message your assistant…</div>
+                </div>
+              </div>
+            </div>
+            <div class="product-lab-copy">
+              <span class="product-index">01 / CONVERSATIONAL AI</span>
+              <span class="product-kicker">Personal AI product</span>
+              <h3>Fazil AI — Personal Portfolio Assistant</h3>
+              <p>
+                An interactive chatbot that presents portfolio information,
+                answers questions about projects and skills, and gives visitors
+                a conversational way to explore the developer profile.
+              </p>
+              <div class="product-tags"><span>Gemini API</span><span>JavaScript</span><span>AI Chat</span><span>Vercel</span></div>
+              <a class="product-cta" href="https://fazil-ai-portfolio-chatbot.vercel.app/" target="_blank" rel="noopener noreferrer">Launch AI Assistant <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="product-lab-card reveal">
+            <div class="product-art" role="img" aria-label="Illustrated preview of an AI exam preparation dashboard">
+              <div class="product-art-window">
+                <div class="art-topbar">
+                  <span class="art-lights"><i></i><i></i><i></i></span>
+                  <span>SMART <span class="art-accent">EXAM</span> HUB</span>
+                  <span>STUDY MODE</span>
+                </div>
+                <div class="exam-art-body">
+                  <div class="exam-art-head"><span>Practice session</span><span class="art-accent">72% ready</span></div>
+                  <div class="exam-progress"><span></span></div>
+                  <div class="exam-question">Q. Which structure follows the LIFO principle?</div>
+                  <div class="exam-choice">A · Queue</div>
+                  <div class="exam-choice selected">B · Stack ✓</div>
+                  <div class="exam-choice">C · Graph</div>
+                  <div class="exam-footer"><span>AI EXPLANATION</span><span>MARKS + PROGRESS</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="product-lab-copy">
+              <span class="product-index">02 / AI-POWERED LEARNING</span>
+              <span class="product-kicker">Education technology</span>
+              <h3>Smart Exam Preparation Hub</h3>
+              <p>
+                A study-focused learning platform built to support exam
+                preparation with structured answers, practice, revision,
+                and visual explanations when they help understanding.
+              </p>
+              <div class="product-tags"><span>AI Learning</span><span>Python Concepts</span><span>Cloudflare</span><span>FLUX</span></div>
+              <a class="product-cta" href="https://1mmfazilprofessional-tech.github.io/smart-exam-preparation-hub/" target="_blank" rel="noopener noreferrer">Open Study Hub <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="product-lab-card reveal">
+            <div class="product-art" role="img" aria-label="Illustrated preview of the ZERO-TRACE cyber investigation desktop interface">
+              <div class="product-art-window">
+                <div class="art-topbar">
+                  <span class="art-lights"><i></i><i></i><i></i></span>
+                  <span>ZERO<span class="art-accent">-TRACE</span> / OP-01</span>
+                  <span>DESKTOP</span>
+                </div>
+                <div class="trace-art-body">
+                  <div class="trace-sidebar">COMMAND<br>CASES<br>FORENSICS<br>ARCHIVE</div>
+                  <div class="trace-console">
+                    <div><span class="ok">[OK]</span> SYSTEM INITIALIZED</div>
+                    <div><span class="ok">[OK]</span> EVIDENCE INDEXED</div>
+                    <div><span class="warn">[!]</span> TRACE DETECTED</div>
+                    <div><span class="hot">[OP]</span> GHOST ENTRY</div>
+                    <span class="trace-status">INVESTIGATION ACTIVE</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="product-lab-copy">
+              <span class="product-index">03 / DESKTOP GAME</span>
+              <span class="product-kicker">Cyber investigation experience</span>
+              <h3>ZERO-TRACE — The Cyber Escape Protocol</h3>
+              <p>
+                A Python and PySide6 desktop investigation game featuring
+                forensic analysis, evidence collection, mission progression,
+                and a cinematic command-center experience.
+              </p>
+              <div class="product-tags"><span>Python</span><span>PySide6</span><span>Qt / QML</span><span>Windows</span></div>
+              <a class="product-cta" href="mailto:md.fazil2407@gmail.com?subject=ZERO-TRACE%20Windows%20Desktop%20Build%20Request">Request Windows Build <span aria-hidden="true">↗</span></a>
+              <span class="product-access-note">Desktop-focused project · Source repository remains private · Build access on request.</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- =====================================================
          CONTACT
     ====================================================== -->
@@ -3021,8 +3323,15 @@ animation: gridDrift 18s linear infinite;
     ======================================================== */
 
     const header = document.getElementById("header");
+    const heroWord = document.querySelector(".hero-world-title");
 
+    // Preserve the existing pulsing/orbiting word animation while adding
+    // a smooth, reversible vertical response to page scrolling.
     window.addEventListener("scroll", () => {
+      if (heroWord) {
+        const shift = Math.max(-42, Math.min(42, window.scrollY * 0.075));
+        heroWord.style.setProperty("--scroll-shift", `${-shift}px`);
+      }
 
       if (window.scrollY > 30) {
 
