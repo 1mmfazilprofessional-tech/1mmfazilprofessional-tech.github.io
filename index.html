@@ -2279,7 +2279,71 @@ animation: gridDrift 18s linear infinite;
     .product-lab-card--zero .product-lab-copy p{font-size:inherit;line-height:inherit}
     @media(max-width:760px){.product-lab-grid{grid-template-columns:minmax(0,1fr)!important;max-width:560px!important;gap:22px!important}.product-art--companion,.product-art--study,.product-art--zero{min-height:270px!important}}
 
-  </style>
+  
+    /* =========================================================
+       PREMIUM ENGINEERING PRESENTATION
+    ========================================================= */
+    .engineering-case-studies { background: var(--bg-secondary); }
+    .case-study-grid { display:grid; grid-template-columns:1.08fr .92fr; gap:22px; align-items:stretch; }
+    .case-study-card { min-width:0; overflow:hidden; border:1px solid var(--border); border-radius:22px; background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018)); transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease; }
+    .case-study-card:hover { transform:translateY(-6px); border-color:rgba(255,77,61,.32); box-shadow:0 24px 55px rgba(0,0,0,.28); }
+    .case-study-topline { display:flex; justify-content:space-between; gap:12px; padding:22px 24px 0; color:#858585; font:600 .68rem "JetBrains Mono",monospace; letter-spacing:.12em; }
+    .case-study-status { color:var(--accent); }
+    .case-study-visual { min-height:245px; margin:20px 20px 0; padding:24px; border:1px solid rgba(255,255,255,.08); border-radius:16px; background:radial-gradient(ellipse at 50% 50%,rgba(255,77,61,.10),transparent 68%),rgba(0,0,0,.28); display:flex; align-items:center; justify-content:center; }
+    .trace-architecture { gap:10px; }
+    .trace-node { width:30%; min-height:100px; padding:14px 10px; border:1px solid rgba(255,77,61,.3); border-radius:12px; background:rgba(12,12,12,.9); display:flex; flex-direction:column; justify-content:center; gap:5px; text-align:center; box-shadow:0 0 26px rgba(255,77,61,.07); }
+    .trace-node>span { color:var(--accent); font:600 .65rem "JetBrains Mono",monospace; }
+    .trace-node strong { font:600 .83rem "Space Grotesk",sans-serif; }
+    .trace-node small { color:var(--muted); font-size:.65rem; }
+    .trace-connector { width:8%; height:1px; background:linear-gradient(90deg,transparent,var(--accent),transparent); position:relative; }
+    .trace-connector:after { content:"›"; position:absolute; right:-2px; top:-13px; color:var(--accent); font-size:1.2rem; }
+    .case-study-copy { padding:24px; }
+    .case-study-meta,.lab-tags { display:flex; flex-wrap:wrap; gap:7px; margin-bottom:16px; }
+    .case-study-meta span,.lab-tags span { padding:5px 8px; border:1px solid var(--border); border-radius:6px; color:#b9b9b9; font:500 .62rem "JetBrains Mono",monospace; letter-spacing:.04em; }
+    .case-study-copy h3 { margin-bottom:12px; font:700 clamp(1.35rem,2vw,1.8rem)/1.15 "Space Grotesk",sans-serif; letter-spacing:-.035em; }
+    .case-study-copy>p { color:var(--muted); font-size:.9rem; line-height:1.8; }
+    .case-study-detail-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:20px 0; }
+    .case-study-detail-grid div { padding:13px; border:1px solid var(--border); border-radius:10px; background:rgba(255,255,255,.025); }
+    .case-study-detail-grid span,.lab-evidence-label { display:block; margin-bottom:7px; color:var(--accent); font:600 .62rem "JetBrains Mono",monospace; letter-spacing:.1em; }
+    .case-study-detail-grid strong { display:block; color:#d5d5d5; font-size:.78rem; line-height:1.55; font-weight:500; }
+    .case-study-link { display:inline-flex; gap:9px; align-items:center; color:#fff; font-size:.82rem; font-weight:600; }
+    .case-study-link span { color:var(--accent); transition:transform .2s ease; }
+    .case-study-link:hover span { transform:translate(3px,-3px); }
+    .case-study-note { display:block; color:#929292; font-size:.76rem; line-height:1.6; }
+    .nirvaha-architecture { flex-direction:column; gap:13px; }
+    .city-grid { width:min(100%,340px); display:grid; grid-template-columns:1fr 1fr 1fr; grid-template-rows:1fr 1fr 1fr; align-items:center; justify-items:center; gap:8px; }
+    .junction { width:42px; height:42px; display:grid; place-items:center; border:1px solid rgba(255,77,61,.55); border-radius:50%; background:#171111; color:#fff; font:600 .72rem "JetBrains Mono",monospace; box-shadow:0 0 22px rgba(255,77,61,.14); }
+    .road { background:repeating-linear-gradient(90deg,rgba(255,255,255,.25) 0 7px,transparent 7px 13px); opacity:.55; }
+    .road--horizontal { width:100%; height:2px; }
+    .road--vertical { width:2px; height:34px; background:repeating-linear-gradient(180deg,rgba(255,255,255,.25) 0 7px,transparent 7px 13px); }
+    .city-core { grid-column:2; grid-row:2; padding:13px 10px; border:1px solid rgba(255,77,61,.22); border-radius:9px; color:#e8e8e8; text-align:center; font:600 .63rem/1.5 "JetBrains Mono",monospace; letter-spacing:.06em; background:rgba(255,77,61,.06); }
+    .city-caption { color:#858585; font:600 .63rem "JetBrains Mono",monospace; letter-spacing:.12em; }
+    .engineering-lab { background:var(--bg); }
+    .lab-principles-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+    .lab-principle { padding:25px; border:1px solid var(--border); border-radius:18px; background:var(--card); transition:transform .25s ease,border-color .25s ease; }
+    .lab-principle:hover { transform:translateY(-5px); border-color:rgba(255,77,61,.28); }
+    .lab-index { color:var(--accent); font:600 .66rem "JetBrains Mono",monospace; letter-spacing:.12em; }
+    .lab-icon { width:44px; height:44px; margin:22px 0 17px; display:grid; place-items:center; border-radius:12px; background:rgba(255,77,61,.11); color:var(--accent); font-size:1.3rem; }
+    .lab-principle h3 { margin-bottom:9px; font:600 1.18rem "Space Grotesk",sans-serif; }
+    .lab-principle p { min-height:92px; margin-bottom:17px; color:var(--muted); font-size:.84rem; line-height:1.75; }
+    .lab-evidence-strip { display:flex; align-items:center; gap:30px; margin-top:22px; padding:24px 28px; border:1px solid var(--border); border-radius:16px; background:rgba(255,255,255,.025); }
+    .lab-evidence-strip>div:not(.lab-evidence-divider) { flex:1; }
+    .lab-evidence-strip strong { display:block; margin-bottom:5px; font:600 1.12rem "Space Grotesk",sans-serif; }
+    .lab-evidence-strip small { color:var(--muted); font-size:.75rem; }
+    .lab-evidence-divider { width:1px; height:58px; background:var(--border); }
+    .capability-map { display:grid; grid-template-columns:.8fr 1.2fr; gap:36px; align-items:center; margin-top:55px; padding:30px; border:1px solid var(--border); border-radius:20px; background:linear-gradient(120deg,rgba(255,77,61,.055),rgba(255,255,255,.018)); }
+    .capability-heading .eyebrow { margin-bottom:10px; }
+    .capability-heading h3 { margin-bottom:8px; font:600 1.45rem "Space Grotesk",sans-serif; }
+    .capability-heading p { color:var(--muted); font-size:.82rem; }
+    .capability-links { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .capability-links a { display:grid; grid-template-columns:28px 1fr; gap:2px 9px; padding:13px; border:1px solid var(--border); border-radius:10px; background:rgba(0,0,0,.18); font-size:.78rem; font-weight:600; transition:border-color .2s ease,background .2s ease; }
+    .capability-links a:hover { border-color:rgba(255,77,61,.42); background:rgba(255,77,61,.055); }
+    .capability-links a>span { grid-row:span 2; color:var(--accent); font:600 .68rem "JetBrains Mono",monospace; }
+    .capability-links small { color:var(--muted); font-size:.68rem; font-weight:400; }
+    @media(max-width:900px) { .case-study-grid { grid-template-columns:1fr; } .case-study-card--featured { grid-row:auto; } .capability-map { grid-template-columns:1fr; gap:20px; } }
+    @media(max-width:650px) { .lab-principles-grid { grid-template-columns:1fr; } .lab-principle p { min-height:0; } .case-study-visual { min-height:205px; margin:15px 14px 0; padding:14px; } .trace-node { min-height:88px; padding:9px 5px; } .trace-node strong { font-size:.68rem; } .trace-node small { font-size:.58rem; } .case-study-copy { padding:19px; } .case-study-detail-grid { grid-template-columns:1fr; } .lab-evidence-strip { align-items:flex-start; flex-direction:column; gap:18px; } .lab-evidence-divider { width:100%; height:1px; } .capability-map { padding:20px; } .capability-links { grid-template-columns:1fr; } .case-study-topline { padding:17px 18px 0; font-size:.58rem; } }
+
+</style>
   <script type="importmap">
   {
     "imports": {
@@ -2323,6 +2387,8 @@ animation: gridDrift 18s linear infinite;
         <li><a href="#ai-workflow">AI Workflow</a></li>
         <li><a href="#education">Education</a></li>
         <li><a href="#products">Products</a></li>
+        <li><a href="#case-studies">Case Studies</a></li>
+        <li><a href="#engineering-lab">Engineering Lab</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
       </nav>
@@ -3216,7 +3282,94 @@ animation: gridDrift 18s linear infinite;
          CONTACT
     ====================================================== -->
 
-    <section class="section" id="contact">
+    
+    <!-- PREMIUM ENGINEERING CASE STUDIES -->
+    <section class="section engineering-case-studies" id="case-studies">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">Engineering Case Studies</span>
+          <h2>Beyond the interface. Into the engineering.</h2>
+          <p>Selected systems presented through their problem space, architecture, technical decisions, and implementation focus.</p>
+        </div>
+
+        <div class="case-study-grid">
+          <article class="case-study-card case-study-card--featured reveal">
+            <div class="case-study-topline"><span>CASE FILE / 01</span><span class="case-study-status">DESKTOP APPLICATION</span></div>
+            <div class="case-study-visual trace-architecture" aria-label="ZERO-TRACE architecture overview">
+              <div class="trace-node trace-node--source"><span>01</span><strong>System Logs</strong><small>Fictional evidence</small></div>
+              <div class="trace-connector"></div>
+              <div class="trace-node trace-node--engine"><span>02</span><strong>Forensics Engine</strong><small>Analysis & correlation</small></div>
+              <div class="trace-connector"></div>
+              <div class="trace-node trace-node--result"><span>03</span><strong>Mission Progress</strong><small>Evidence-led outcomes</small></div>
+            </div>
+            <div class="case-study-copy">
+              <div class="case-study-meta"><span>PYTHON</span><span>PYSide6 / QML</span><span>SQLALCHEMY</span><span>PYTEST</span></div>
+              <h3>ZERO-TRACE — The Cyber Escape Protocol</h3>
+              <p>A mission-driven Windows desktop investigation experience. Players analyse fictional system activity, collect digital evidence, connect findings, and advance through a structured forensic campaign.</p>
+              <div class="case-study-detail-grid">
+                <div><span>ENGINEERING FOCUS</span><strong>Desktop architecture, mission state, evidence workflows</strong></div>
+                <div><span>CORE SYSTEMS</span><strong>Forensics lab, session controller, persistence, progression</strong></div>
+              </div>
+              <a class="case-study-link" href="#products">View product overview <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="case-study-card reveal">
+            <div class="case-study-topline"><span>CASE FILE / 02</span><span class="case-study-status">SIMULATION SYSTEM</span></div>
+            <div class="case-study-visual nirvaha-architecture" aria-label="NIRVAHA four-intersection traffic simulation">
+              <div class="city-grid">
+                <span class="junction">I1</span><span class="road road--horizontal"></span><span class="junction">I2</span>
+                <span class="road road--vertical"></span><span class="city-core">MOBILITY<br/>CONTROL</span><span class="road road--vertical"></span>
+                <span class="junction">I3</span><span class="road road--horizontal"></span><span class="junction">I4</span>
+              </div>
+              <div class="city-caption">2 × 2 INTERCONNECTED URBAN GRID</div>
+            </div>
+            <div class="case-study-copy">
+              <div class="case-study-meta"><span>PYTHON</span><span>SIMULATION</span><span>OPTIMIZATION</span><span>COMPUTER VISION</span></div>
+              <h3>NIRVĀHA — Urban Mobility Orchestration</h3>
+              <p>A deterministic multi-intersection traffic simulation combining vehicle movement, mathematical signal optimization, emergency-corridor coordination, and classical computer-vision detection.</p>
+              <div class="case-study-detail-grid">
+                <div><span>ENGINEERING FOCUS</span><strong>Traffic modelling, coordination, deterministic behaviour</strong></div>
+                <div><span>SYSTEM SCOPE</span><strong>Four connected intersections and an interactive control centre</strong></div>
+              </div>
+              <span class="case-study-note">Technical overview · Detailed repository and demo links can be added when confirmed.</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ENGINEERING LABORATORY -->
+    <section class="section engineering-lab" id="engineering-lab">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">Engineering Laboratory</span>
+          <h2>How I build. How I verify.</h2>
+          <p>A practical view of the development disciplines behind the projects — focused on implementation, validation, and reliable delivery.</p>
+        </div>
+        <div class="lab-principles-grid">
+          <article class="lab-principle reveal"><span class="lab-index">01 / BUILD</span><div class="lab-icon">⌘</div><h3>System Design</h3><p>Break a product into clear modules, define responsibilities, and connect interface behaviour with application logic.</p><div class="lab-tags"><span>Architecture</span><span>Modularity</span><span>Data flow</span></div></article>
+          <article class="lab-principle reveal"><span class="lab-index">02 / VALIDATE</span><div class="lab-icon">✓</div><h3>Testing & Debugging</h3><p>Use repeatable tests, inspect runtime behaviour, trace defects, and verify fixes instead of relying on appearance alone.</p><div class="lab-tags"><span>Pytest</span><span>Runtime checks</span><span>Debugging</span></div></article>
+          <article class="lab-principle reveal"><span class="lab-index">03 / SHIP</span><div class="lab-icon">↗</div><h3>Delivery & Deployment</h3><p>Manage source with Git, publish web experiences, configure application services, and prepare desktop builds for distribution.</p><div class="lab-tags"><span>Git / GitHub</span><span>Vercel</span><span>GitHub Pages</span></div></article>
+        </div>
+        <div class="lab-evidence-strip reveal">
+          <div><span class="lab-evidence-label">RECORDED TEST RUN</span><strong>20 tests passed</strong><small>ZERO-TRACE · Python 3.13 · previously recorded run</small></div>
+          <div class="lab-evidence-divider"></div>
+          <div><span class="lab-evidence-label">DEVELOPMENT APPROACH</span><strong>Build → Test → Inspect → Improve</strong><small>Evidence-led iteration, not unverified claims</small></div>
+        </div>
+        <div class="capability-map reveal">
+          <div class="capability-heading"><span class="eyebrow">Capability Map</span><h3>Skills connected to real implementation.</h3><p>Select a capability to jump to a relevant project area.</p></div>
+          <div class="capability-links">
+            <a href="#projects"><span>01</span> Front-end development <small>Web projects</small></a>
+            <a href="#products"><span>02</span> AI application integration <small>AI products</small></a>
+            <a href="#case-studies"><span>03</span> Python application engineering <small>ZERO-TRACE / NIRVĀHA</small></a>
+            <a href="#engineering-lab"><span>04</span> Testing & delivery <small>Engineering workflow</small></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+<section class="section" id="contact">
       <div class="container">
 
         <div class="contact-grid">
