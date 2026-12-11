@@ -1344,7 +1344,17 @@ animation: gridDrift 18s linear infinite;
     .product-lab{position:relative;overflow:hidden;background:radial-gradient(circle at 12% 24%,rgba(255,77,61,.085),transparent 31%),radial-gradient(circle at 88% 78%,rgba(255,77,61,.055),transparent 29%),#090909}
     .product-lab:before{content:"";position:absolute;inset:-30%;pointer-events:none;background:conic-gradient(from 0deg at 50% 50%,transparent,rgba(255,77,61,.045),transparent 40%,rgba(255,77,61,.025),transparent 75%);animation:intellectiveAmbient 34s linear infinite}
     @keyframes intellectiveAmbient{to{transform:rotate(360deg)}}
-    .product-lab-grid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(22px,3vw,34px);max-width:1040px;margin:auto}
+    .product-lab-grid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:clamp(16px,2vw,24px);max-width:980px;margin:auto}
+    .product-lab:after{content:"const build = () => create();\\A class Portfolio extends Developer {\\A   render() { return <Ideas /> }\\A }\\A def learn(topic):\\A   return explore(topic)\\A interface Project {\\A   name: string; status: 'live'\\A }\\A git commit -m 'keep building'";white-space:pre;position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;padding:8% 3%;color:rgba(255,111,96,.12);font:500 clamp(10px,1vw,13px)/3.3 "JetBrains Mono",monospace;letter-spacing:.035em;background:repeating-linear-gradient(0deg,transparent 0 44px,rgba(255,255,255,.012) 45px 46px);text-shadow:0 0 18px rgba(255,77,61,.16);mask-image:linear-gradient(90deg,transparent,black 14%,black 86%,transparent);animation:codeDrift 34s linear infinite}
+    @keyframes codeDrift{to{background-position:0 92px}}
+    .product-lab-card{min-height:0}
+    .product-art--companion,.product-art--study{min-height:265px}
+    .product-art-link{display:grid;width:100%;text-decoration:none;cursor:pointer;transition:filter .3s,background-color .3s}
+    .product-art-link:hover{filter:brightness(1.13)}
+    .product-lab-copy{padding:22px}
+    .product-tech-stack{margin-bottom:15px}
+    @media(max-width:760px){.product-lab-grid{grid-template-columns:1fr;max-width:560px}.product-art--companion,.product-art--study{min-height:285px}.product-lab-copy{padding:22px}}
+
     .product-lab-card{position:relative;display:flex;flex-direction:column;min-width:0;min-height:530px;overflow:hidden;border:1px solid rgba(255,255,255,.12);border-radius:22px;background:linear-gradient(155deg,rgba(255,255,255,.065),rgba(255,255,255,.018) 58%),#101010;box-shadow:0 18px 48px rgba(0,0,0,.24);isolation:isolate;transition:border-color .38s,box-shadow .38s}
     .product-lab-card.active{animation:intellectiveFloat 7.5s ease-in-out infinite}
     .product-lab-card.active:nth-child(2){animation-delay:-3.75s}
@@ -2902,23 +2912,14 @@ animation: gridDrift 18s linear infinite;
         </div>
         <div class="product-lab-grid">
           <article class="product-lab-card reveal">
-            <div class="product-art product-art--companion" role="img" aria-label="Original animated holographic artwork representing the Fazil AI portfolio companion">
+            <a class="product-art product-art--companion product-art-link" href="https://fazil-ai-portfolio-chatbot.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Open Fazil AI Portfolio Companion">
               <div class="art-grid-floor"></div><div class="holo-orbit holo-orbit--one"></div><div class="holo-orbit holo-orbit--two"></div>
               <div class="holo-core"><span class="holo-core-ring"></span><span class="holo-core-mark">F<span>.</span></span><span class="holo-core-caption">FAZIL INTELLIGENCE</span></div>
               <div class="holo-panel holo-panel--profile"><span class="holo-panel-kicker">IDENTITY / 001</span><strong>MOHAMED FAZIL</strong><small>Developer profile loaded</small><div class="holo-meter"><i></i></div></div>
               <div class="holo-panel holo-panel--chat"><span class="holo-live"><i></i> LIVE CONVERSATION</span><p>“Explore the work behind the ideas.”</p><small>Gemini-powered assistant</small></div>
               <div class="holo-node holo-node--a">AI</div><div class="holo-node holo-node--b">DEV</div><div class="holo-node holo-node--c">01</div>
               <div class="art-bottom-label"><span>PERSONAL AI / PORTFOLIO COMPANION</span><span>01 — 02</span></div>
-            </div>
-                <div class="chat-art-body">
-                  <span class="chat-art-label">YOUR DEVELOPER PROFILE, IN A CONVERSATION</span>
-                  <div class="chat-bubble ai">Welcome. I can walk you through projects, technical skills, and the ideas behind each build.</div>
-                  <div class="chat-bubble user">What has Fazil been building?</div>
-                  <div class="chat-bubble ai">Explore the portfolio highlights, recent work, and development journey.</div>
-                  <div class="chat-input">Ask about the developer…</div>
-                </div>
-              </div>
-            </div>
+            </a>
             <div class="product-lab-copy">
               <span class="product-index">01 / PERSONAL AI</span><span class="product-kicker">A portfolio that can talk</span>
               <h3>Fazil AI — Portfolio Companion</h3>
@@ -2929,7 +2930,7 @@ animation: gridDrift 18s linear infinite;
             </div>
           </article>
           <article class="product-lab-card reveal">
-            <div class="product-art product-art--study" role="img" aria-label="Original animated visual of an intelligent learning system with connected study modules">
+            <a class="product-art product-art--study product-art-link" href="https://1mmfazilprofessional-tech.github.io/smart-exam-preparation-hub/" target="_blank" rel="noopener noreferrer" aria-label="Open Smart Exam Preparation Hub">
               <div class="study-constellation"></div><div class="study-ring study-ring--outer"></div><div class="study-ring study-ring--inner"></div>
               <div class="study-core"><span class="study-core-icon">∑</span><strong>LEARN</strong><small>ADAPT / PRACTISE / MASTER</small></div>
               <div class="study-module study-module--one"><span>01 / CONCEPT</span><strong>Understand</strong><small>Clear explanations</small></div>
@@ -2937,14 +2938,7 @@ animation: gridDrift 18s linear infinite;
               <div class="study-module study-module--three"><span>03 / VISUALISE</span><strong>Connect</strong><small>Diagrams & charts</small></div>
               <div class="study-module study-module--four"><span>04 / REVISE</span><strong>Remember</strong><small>Exam-ready notes</small></div>
               <div class="art-bottom-label"><span>SMART EXAM / LEARNING SYSTEM</span><span>02 — 02</span></div>
-            </div>
-                <div class="exam-art-body">
-                  <div class="exam-art-head"><span>Focused practice</span><span class="art-accent">READY TO LEARN</span></div><div class="exam-progress"><span></span></div>
-                  <div class="exam-question">Q. Which data structure follows the LIFO principle?</div><div class="exam-choice">A · Queue</div><div class="exam-choice selected">B · Stack ✓</div><div class="exam-choice">C · Graph</div>
-                  <div class="exam-footer"><span>CONCEPT EXPLANATION</span><span>PRACTICE / REVISE</span></div>
-                </div>
-              </div>
-            </div>
+            </a>
             <div class="product-lab-copy">
               <span class="product-index">02 / LEARNING AI</span><span class="product-kicker">A smarter study companion</span>
               <h3>Smart Exam Preparation Hub</h3>
