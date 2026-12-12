@@ -1374,6 +1374,14 @@ animation: gridDrift 18s linear infinite;
     @keyframes zeroChipFloat{50%{transform:translateY(-6px)}}
     .zero-build-note{display:flex;align-items:flex-start;gap:8px;padding-top:12px;border-top:1px solid rgba(255,255,255,.08);color:#a9a1a3;font-size:.7rem;line-height:1.5}
     .zero-build-dot{flex:0 0 6px;margin-top:4px}
+    .product-art--zero{min-height:310px;background:radial-gradient(ellipse at 50% 76%,rgba(255,67,54,.22),transparent 43%),linear-gradient(145deg,#161116,#080a0e 72%)}
+    .zero-scene{position:absolute;inset:0;width:100%;height:100%;z-index:1;object-fit:cover;filter:saturate(.94) contrast(1.08)}
+    .product-art--zero:after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(4,6,9,.08),transparent 48%,rgba(4,5,8,.55))}
+    .product-art--zero .zero-floating-chip,.product-art--zero .art-bottom-label{z-index:4}
+    .product-art--zero .zero-floating-chip{font-size:8px;letter-spacing:.09em;backdrop-filter:blur(8px)}
+    .product-art--zero .art-bottom-label{position:absolute;left:0;right:0;bottom:0;padding:12px 17px;display:flex;justify-content:space-between;color:#e2c1bd;font:600 8px "JetBrains Mono",monospace;letter-spacing:.12em;border-top:1px solid rgba(255,105,91,.2);background:linear-gradient(90deg,rgba(7,8,11,.8),rgba(7,8,11,.45))}
+    @media(max-width:760px){.product-art--zero{min-height:285px}.zero-floating-chip--one{right:3%;top:12%}.zero-floating-chip--two{left:3%;bottom:17%}}
+
     @media(max-width:980px){.product-lab-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:800px}.product-lab-card--zero{grid-column:1/-1}.product-lab-card--zero .product-art--zero{min-height:255px}}
     @media(max-width:760px){.product-lab-grid{grid-template-columns:1fr;max-width:560px}.product-lab-card--zero{grid-column:auto}.product-art--companion,.product-art--study,.product-art--zero{min-height:285px}}
 
@@ -3187,18 +3195,55 @@ animation: gridDrift 18s linear infinite;
             </div>
           </article>
           <article class="product-lab-card reveal product-lab-card--zero">
-            <div class="product-art product-art--zero" role="img" aria-label="ZERO-TRACE cyber investigation command center artwork">
+            <div class="product-art product-art--zero" role="img" aria-label="Cinematic ZERO-TRACE digital forensics command workstation">
               <div class="zero-scan-grid"></div><div class="zero-radar zero-radar--outer"></div><div class="zero-radar zero-radar--inner"></div>
-              <div class="zero-terminal">
-                <div class="zero-terminal-top"><span><i></i> SECURE SESSION</span><span>LOCAL / OFFLINE</span></div>
-                <div class="zero-terminal-title">ZERO<span>_</span>TRACE</div>
-                <div class="zero-terminal-sub">THE CYBER ESCAPE PROTOCOL</div>
-                <div class="zero-terminal-rule"></div>
-                <div class="zero-terminal-lines"><span><b>01</b> AUTH LOG ANALYSIS <em>ACTIVE</em></span><span><b>02</b> EVIDENCE CORRELATION <em>READY</em></span><span><b>03</b> MISSION PROGRESSION <em>LOCKED</em></span></div>
-                <div class="zero-terminal-footer"><span>AEThERCORE / FORENSICS LAB</span><span>TRACE DETECTED ▪</span></div>
-              </div>
+              <svg class="zero-scene" viewBox="0 0 1000 500" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="ztRoom" x2="0" y2="1"><stop stop-color="#21171d"/><stop offset="1" stop-color="#080a0e"/></linearGradient>
+                  <linearGradient id="ztMonitor" x2="1" y2="1"><stop stop-color="#172330"/><stop offset=".6" stop-color="#0b111a"/><stop offset="1" stop-color="#1b0e14"/></linearGradient>
+                  <linearGradient id="ztDesk" x2="0" y2="1"><stop stop-color="#3a3035"/><stop offset="1" stop-color="#090a0e"/></linearGradient>
+                  <radialGradient id="ztRed"><stop stop-color="#ff4439" stop-opacity=".6"/><stop offset="1" stop-color="#ff4439" stop-opacity="0"/></radialGradient>
+                  <filter id="ztGlow"><feGaussianBlur stdDeviation="24"/></filter>
+                  <filter id="ztShadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="12"/><feOffset dy="12"/><feComponentTransfer><feFuncA type="linear" slope=".6"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+                </defs>
+                <rect width="1000" height="500" fill="url(#ztRoom)"/><path d="M0 0H1000V350L0 405Z" fill="#090d13" opacity=".72"/>
+                <ellipse cx="500" cy="360" rx="430" ry="135" fill="url(#ztRed)" filter="url(#ztGlow)"/>
+                <path d="M72 0V320M928 0V320" stroke="#ff665c" stroke-opacity=".2" stroke-width="3"/>
+                <g opacity=".65" stroke="#ff6558" stroke-width="1"><path d="M0 92H145M855 68H1000M0 116H95M905 92H1000"/></g>
+                <g filter="url(#ztShadow)">
+                  <path d="M155 67Q155 48 177 48H823Q845 48 845 70V366H155Z" fill="#05070a" stroke="#58616d" stroke-width="5"/>
+                  <rect x="173" y="65" width="654" height="283" rx="5" fill="url(#ztMonitor)" stroke="#344252" stroke-width="2"/>
+                  <rect x="173" y="65" width="654" height="28" fill="#19212c"/>
+                  <circle cx="192" cy="79" r="4" fill="#ff584d"/><circle cx="207" cy="79" r="4" fill="#dba75e"/><circle cx="222" cy="79" r="4" fill="#62bd8b"/>
+                  <text x="244" y="83" fill="#a5b1bf" font-size="10" font-family="monospace" letter-spacing="2">AETHERCORE // FORENSICS CONSOLE</text>
+                  <text x="198" y="123" fill="#ff7469" font-size="20" font-family="monospace" font-weight="bold" letter-spacing="4">ZERO-TRACE</text>
+                  <text x="799" y="121" fill="#70d9a1" font-size="9" font-family="monospace" text-anchor="end">● SECURE SESSION</text>
+                  <rect x="194" y="139" width="166" height="187" rx="3" fill="#0b131d" stroke="#2b3a49"/>
+                  <text x="208" y="160" fill="#8da0b3" font-size="9" font-family="monospace">MISSION / OP-01</text><text x="208" y="184" fill="#f5e9e7" font-size="16" font-family="monospace" font-weight="bold">GHOST ENTRY</text>
+                  <path d="M208 196H345" stroke="#ff594e" stroke-width="2"/>
+                  <text x="208" y="220" fill="#8496a9" font-size="9" font-family="monospace">EVIDENCE CHAIN</text>
+                  <g fill="#ff7166"><rect x="208" y="232" width="9" height="9" rx="2"/><rect x="208" y="252" width="9" height="9" rx="2"/><rect x="208" y="272" width="9" height="9" rx="2"/></g>
+                  <g fill="#c4ced8" font-size="9" font-family="monospace"><text x="225" y="240">AUTH LOGS</text><text x="225" y="260">TRACE MAP</text><text x="225" y="280">ARTIFACTS</text></g>
+                  <rect x="374" y="139" width="435" height="112" rx="3" fill="#0a121c" stroke="#2b3a49"/>
+                  <text x="391" y="160" fill="#8da0b3" font-size="9" font-family="monospace">AUTHENTICATION EVENTS / ANALYSIS</text>
+                  <g stroke="#263646"><path d="M391 179H791M391 204H791M391 229H791"/></g>
+                  <g fill="#b8c6d2" font-size="9" font-family="monospace"><text x="391" y="196">02:14:08  SESSION TOKEN REUSED</text><text x="391" y="221">02:14:32  PRIVILEGE ESCALATION</text><text x="391" y="246">02:15:01  TRACE CORRELATION FOUND</text></g>
+                  <g fill="#ff8074" font-size="8" font-family="monospace" text-anchor="end"><text x="790" y="196">FLAGGED</text><text x="790" y="221">REVIEW</text><text x="790" y="246">MATCH</text></g>
+                  <rect x="374" y="263" width="435" height="63" rx="3" fill="#0a121c" stroke="#2b3a49"/>
+                  <text x="391" y="281" fill="#8da0b3" font-size="8" font-family="monospace">CORRELATED SIGNAL / FORENSIC TRACE</text>
+                  <path d="M391 314L420 304 447 310 473 289 502 303 530 282 558 298 587 276 616 294 645 269 674 285 705 265 735 281 790 259" fill="none" stroke="#ff6559" stroke-width="2.5"/>
+                  <path d="M391 314L420 304 447 310 473 289 502 303 530 282 558 298 587 276 616 294 645 269 674 285 705 265 735 281 790 259V326H391Z" fill="#ff554a" opacity=".1"/>
+                  <path d="M466 366H534L551 413H449Z" fill="#242a33" stroke="#68717d" stroke-width="2"/><path d="M380 413H620L650 431H350Z" fill="#171d26" stroke="#59636e" stroke-width="2"/>
+                </g>
+                <g opacity=".9"><rect x="64" y="150" width="74" height="157" rx="5" fill="#111a24" stroke="#59616c" stroke-width="3"/><rect x="73" y="160" width="56" height="137" fill="#0a1119"/><path d="M82 184H120M82 199H116M82 214H122M82 229H110" stroke="#ff665a" stroke-width="3" opacity=".7"/><circle cx="101" cy="269" r="12" fill="none" stroke="#ff6559" stroke-width="2"/><circle cx="101" cy="269" r="3" fill="#ff6559"/>
+                  <rect x="862" y="153" width="75" height="151" rx="5" fill="#111a24" stroke="#59616c" stroke-width="3"/><rect x="871" y="163" width="57" height="131" fill="#0a1119"/><path d="M880 187H919M880 202H915M880 217H920" stroke="#72b9ce" stroke-width="3" opacity=".7"/><path d="M880 270L895 251 907 260 919 237" fill="none" stroke="#ff6659" stroke-width="2"/></g>
+                <path d="M0 411L1000 365V500H0Z" fill="url(#ztDesk)"/><path d="M0 414L1000 368" stroke="#ff5b50" stroke-opacity=".55" stroke-width="3"/>
+                <path d="M280 435L710 414 762 466 235 490Z" fill="#171c24" stroke="#555f6b" stroke-width="2"/><path d="M312 444L683 425 713 453 287 474Z" fill="#080c11" stroke="#48515c"/>
+                <g stroke="#788492" stroke-opacity=".55"><path d="M320 450L680 432M314 459L689 441M305 468L700 450"/><path d="M355 447L347 467M397 445L389 465M439 443L431 463M481 441L473 461M523 439L515 459M565 437L557 457M607 435L599 455M649 433L641 453"/></g>
+                <text x="500" y="30" fill="#ff8b81" text-anchor="middle" font-size="11" font-family="monospace" letter-spacing="5">THE CYBER ESCAPE PROTOCOL</text>
+              </svg>
               <div class="zero-floating-chip zero-floating-chip--one">EVIDENCE / 06</div><div class="zero-floating-chip zero-floating-chip--two">OP-01 / GHOST ENTRY</div>
-              <div class="art-bottom-label"><span>DESKTOP INVESTIGATION / WINDOWS</span><span>03 — 03</span></div>
+              <div class="art-bottom-label"><span>WINDOWS DESKTOP / DIGITAL FORENSICS</span><span>ZERO-TRACE / 01</span></div>
             </div>
             <div class="product-lab-copy">
               <span class="product-index">03 / CYBER INVESTIGATION</span><span class="product-kicker">Every system leaves a trace</span>
